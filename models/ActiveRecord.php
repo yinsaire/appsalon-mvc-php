@@ -75,7 +75,7 @@ class ActiveRecord {
         $atributos = $this->atributos();
         $sanitizado = [];
         foreach($atributos as $key => $value ) {
-            $value = trim($value);
+            $value = $value === null ? null : trim($value);
             $sanitizado[$key] = is_string($value) ? self::$db->escape_string($value) : $value;
         }
         return $sanitizado;
